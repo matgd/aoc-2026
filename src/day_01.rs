@@ -28,7 +28,19 @@ pub fn part1(input: &str) -> i64 {
 
 pub fn part2(input: &str) -> i64 {
     let _data = parse(input);
-    todo!("solve part 2")
+
+    let mut counted = HashMap::new();
+
+    for num in _data {
+        *counted.entry(num).or_insert(0) += 1;
+    }
+
+    let mut ranked: Vec<_> = counted.into_iter().collect();
+    ranked.sort_by_key(|pair| Reverse(pair.1));
+
+    let last_3: Vec<_> = ranked.into_iter().rev().take(3).collect();
+
+    last_3.iter().map(|para| para.0).product()
 }
 
 #[cfg(test)]
