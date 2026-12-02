@@ -1,0 +1,8 @@
+mod day_{{PADDED_DAY}};
+
+fn main() {
+    let raw_input = include_str!("../inputs/{{PADDED_DAY}}.txt");
+    let answer = day_{{PADDED_DAY}}::part{{PART}}(raw_input);
+    println!("day_{{PADDED_DAY}}");
+    println!("\x1b[1;33mAnswer: {answer}\x1b[0m");
+}
